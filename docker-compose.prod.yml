@@ -1,0 +1,32 @@
+# Production overlay: automatic HTTPS in front of the app.
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Needs in .env:  DOMAIN=assistant.example.com   ACME_EMAIL=you@example.com   APP_BIND=127.0.0.1
+# DNS for DOMAIN must point at this server, and ports 80 and 443 must be open.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_started
+    networks: [ internal ]
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,10 @@
+[
+  { "question": "How many days of employment before an employee is eligible for remote work?", "expectedDocument": "sample_policy.pdf", "expectedKeywords": ["90 days"], "answerable": true },
+  { "question": "What is the monitor allowance?", "expectedDocument": "sample_policy.pdf", "expectedKeywords": ["150 dollars"], "answerable": true },
+  { "question": "What is the monthly internet stipend?", "expectedDocument": "sample_policy.pdf", "expectedKeywords": ["40 dollars"], "answerable": true },
+  { "question": "How quickly must a security incident be reported?", "expectedDocument": "sample_policy.pdf", "expectedKeywords": ["2 hours"], "answerable": true },
+  { "question": "How long is customer data retained?", "expectedDocument": "sample_policy.pdf", "expectedKeywords": ["24 months"], "answerable": true },
+  { "question": "How long are encrypted backups kept?", "expectedDocument": "sample_policy.pdf", "expectedKeywords": ["30 days"], "answerable": true },
+  { "question": "What is the cafeteria menu on Friday?", "answerable": false },
+  { "question": "Who won the 2018 football World Cup?", "answerable": false }
+]

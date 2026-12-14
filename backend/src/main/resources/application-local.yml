@@ -1,0 +1,7 @@
+# Local development only. Never use these values in a shared or production environment.
+knowsphere:
+  security:
+    jwt-secret: local-dev-only-secret-change-me-0123456789abcdef
+spring:
+  datasource:
+    password: ${DB_PASSWORD:knowsphere}

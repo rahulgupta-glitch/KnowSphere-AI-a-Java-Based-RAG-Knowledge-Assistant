@@ -1,0 +1,17 @@
+#!/bin/sh
+# Minimal Maven wrapper: downloads the Maven version pinned in .mvn/wrapper/maven-wrapper.properties.
+# To replace it with the official wrapper run once:  mvn -N wrapper:wrapper -Dmaven=3.9.9
+set -eu
+BASE="$(cd "$(dirname "$0")" && pwd)"
+URL="$(sed -n 's/^distributionUrl=//p' "$BASE/.mvn/wrapper/maven-wrapper.properties")"
+VER="$(basename "$URL" | sed 's/^apache-maven-//; s/-bin\.tar\.gz$//')"
+HOME_DIR="${MAVEN_USER_HOME:-$HOME/.m2}/wrapper/dists/apache-maven-$VER"
+if [ ! -x "$HOME_DIR/bin/mvn" ]; then
+  echo "Downloading Maven $VER ..." >&2
+  mkdir -p "$HOME_DIR"
+  TMP="$(mktemp)"
+  if command -v curl >/dev/null 2>&1; then curl -fsSL "$URL" -o "$TMP"; else wget -q "$URL" -O "$TMP"; fi
+  tar -xzf "$TMP" -C "$HOME_DIR" --strip-components=1
+  rm -f "$TMP"
+fi
+exec "$HOME_DIR/bin/mvn" "$@"

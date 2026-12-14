@@ -1,0 +1,87 @@
+# One command from the repository root:  docker compose up --build
+# Only the frontend (nginx) is published. The backend and database are reachable only on the internal network.
+name: knowsphere
+
+# Rotate container logs so they can never fill the disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    logging: *logging
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: knowsphere
+      POSTGRES_USER: knowsphere
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env (copy .env.example)}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U knowsphere -d knowsphere" ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [ internal ]
+
+  backend:
+    logging: *logging
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/knowsphere
+      DB_USERNAME: knowsphere
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (openssl rand -base64 48)}
+      AI_PROVIDER: ${AI_PROVIDER:-gemini}
+      LLM_API_KEY: ${LLM_API_KEY:-offline-placeholder}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.8-flash}
+      LLM_FALLBACK_MODELS: ${LLM_FALLBACK_MODELS:-}
+      REWRITE_WITH_LLM: ${REWRITE_WITH_LLM:-false}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-gemini-embedding-001}
+      RAG_MIN_RELEVANCE: ${RAG_MIN_RELEVANCE:-0.38}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL:-rahul1404gupta@gmail.com}
+      MAIL_ENABLED: ${MAIL_ENABLED:-false}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      STORAGE_DIR: /app/data/uploads
+    volumes:
+      - uploads:/app/data/uploads
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://localhost:8080/api/v1/health" ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    networks: [ internal ]
+
+  frontend:
+    logging: *logging
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${APP_BIND:-0.0.0.0}:${APP_PORT:-8080}:8080"
+    networks: [ internal ]
+
+volumes:
+  pgdata:
+  uploads:
+
+networks:
+  internal:

@@ -1,0 +1,28 @@
+Northwind Analytics Employee Handbook (sample document)
+
+1. Working hours
+The standard working week is 40 hours. Core collaboration hours are 10:00 to 16:00 local time, and employees are free to schedule the remaining hours around them.
+
+2. Annual leave
+Full-time employees receive 25 days of paid annual leave per calendar year. Unused leave can be carried over for three months, until 31 March of the following year. Requests for more than five consecutive days need at least two weeks of notice and must be approved by your manager.
+
+3. Sick leave
+Employees receive up to 10 paid sick days per year. A doctor's note is required after 3 consecutive days of absence. Please inform your manager before the start of your working day.
+
+4. Remote work
+Employees may work remotely up to two days per week with manager approval. The company provides a laptop and a monitor for home use, and pays an internet stipend of 40 dollars per month.
+
+5. Expenses and travel
+Expense reports must be submitted within 30 days of the purchase. Receipts are required for all purchases above 25 dollars. Business travel must be pre-approved. Flights shorter than six hours are booked in economy class.
+
+6. Parental leave
+The primary caregiver receives 16 weeks of fully paid parental leave. The secondary caregiver receives 6 weeks of fully paid leave. Leave may be taken in one block or split across the first year.
+
+7. Learning budget
+Every employee has a learning budget of 1,200 dollars per year for courses, books and conferences. Purchases must be approved by your manager before you commit to them.
+
+8. Information security
+Use the company password manager and enable two-factor authentication on all work accounts. A lost or stolen laptop must be reported to the security team within 4 hours.
+
+9. Probation and notice period
+New employees have a probation period of 6 months. After probation, the notice period for resignation is 60 days.

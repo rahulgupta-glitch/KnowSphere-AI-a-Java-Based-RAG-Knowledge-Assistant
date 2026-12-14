@@ -1,0 +1,19 @@
+# FREE public HTTPS link without a domain, an account or a credit card (Cloudflare "quick tunnel").
+#   docker compose -f docker-compose.yml -f docker-compose.tunnel.yml up -d --build
+#   docker compose logs tunnel | Select-String "trycloudflare.com"        (PowerShell)   or   ... | grep trycloudflare.com
+# The link looks like https://random-words.trycloudflare.com and changes every time the tunnel restarts.
+# It works only while this computer and Docker are running. Intended for demos and testing.
+services:
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://frontend:8080
+    depends_on:
+      frontend:
+        condition: service_started
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks: [ internal ]

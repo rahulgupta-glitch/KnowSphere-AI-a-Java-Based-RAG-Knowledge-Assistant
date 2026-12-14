@@ -1,0 +1,20 @@
+[
+  { "question": "How many days of annual leave do full-time employees get?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["25 days"], "answerable": true },
+  { "question": "How long can unused annual leave be carried over?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["three months"], "answerable": true },
+  { "question": "When do I need a doctor's note for sick leave?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["3 consecutive days"], "answerable": true },
+  { "question": "How many days per week can I work remotely?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["two days per week"], "answerable": true },
+  { "question": "How much is the monthly internet stipend?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["40 dollars"], "answerable": true },
+  { "question": "What is the deadline to submit expense reports?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["30 days"], "answerable": true },
+  { "question": "Above what amount are receipts required?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["25 dollars"], "answerable": true },
+  { "question": "Which class do I fly on short business trips?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["economy class"], "answerable": true },
+  { "question": "How many weeks of parental leave does the primary caregiver receive?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["16 weeks"], "answerable": true },
+  { "question": "What is the yearly learning budget?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["1,200 dollars"], "answerable": true },
+  { "question": "How quickly must I report a lost laptop?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["4 hours"], "answerable": true },
+  { "question": "How long is the probation period and the notice period afterwards?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["6 months", "60 days"], "answerable": true },
+  { "question": "What are the rules for taking time off work (annual and sick leave)?", "expectedDocument": "employee_handbook.txt", "expectedKeywords": ["25 days", "10 paid sick days"], "answerable": true },
+  { "question": "Who won the 2018 football World Cup?", "answerable": false },
+  { "question": "What is the capital of Australia?", "answerable": false },
+  { "question": "How do I bake sourdough bread?", "answerable": false },
+  { "question": "What programming language is the payroll system written in?", "answerable": false },
+  { "question": "Does the company offer a pension plan?", "answerable": false }
+]

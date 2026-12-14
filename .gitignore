@@ -1,0 +1,21 @@
+# secrets and local data
+.env
+.env.*
+*.pem
+backend/data/
+data/
+# java / maven
+backend/target/
+*.class
+*.log
+# node
+frontend/node_modules/
+frontend/dist/
+# ide / os
+.idea/
+.vscode/
+*.iml
+.DS_Store
+backups/
+*.tmp
+backend/data/

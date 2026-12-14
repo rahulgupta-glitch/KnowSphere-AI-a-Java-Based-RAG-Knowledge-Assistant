@@ -1,0 +1,137 @@
+server:
+  port: 8080
+  shutdown: graceful
+  forward-headers-strategy: native
+  server-header: ""
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+    whitelabel:
+      enabled: false
+
+spring:
+  application:
+    name: knowsphere
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/knowsphere}
+    username: ${DB_USERNAME:knowsphere}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 12
+      minimum-idle: 2
+      connection-timeout: 5000
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  http:
+    client:
+      connect-timeout: 5s
+      read-timeout: 60s
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 8000
+      mail.smtp.writetimeout: 8000
+  ai:
+    retry:            # bounded retries: never multiply cost with unbounded retry loops
+      max-attempts: 3
+      on-client-errors: false
+      on-http-codes: 429, 503     # rate limit and 'model overloaded' are worth a short, bounded retry
+      backoff:
+        initial-interval: 1s
+        multiplier: 2
+        max-interval: 8s
+    openai:
+      api-key: ${LLM_API_KEY:offline-placeholder}
+      base-url: ${LLM_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+      chat:
+        completions-path: /chat/completions
+        options:
+          model: ${LLM_MODEL:gemini-3.8-flash}
+          temperature: 0.1
+          max-tokens: 4096          # Gemini 2.5 "thinking" tokens count toward this budget
+      embedding:
+        embeddings-path: /embeddings
+        options:
+          model: ${EMBEDDING_MODEL:gemini-embedding-001}
+          dimensions: 768
+
+management:
+  health:
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:false}
+
+knowsphere:
+  ai:
+    provider: ${AI_PROVIDER:gemini}        # gemini | offline (deterministic local mode for demos/tests)
+    fallback-models: ${LLM_FALLBACK_MODELS:}   # comma-separated models tried in order when the main model hits its quota or is unavailable
+    embedding-dimensions: 768              # must match vector(768) in the migration and spring.ai.openai.embedding.options.dimensions
+  security:
+    jwt-secret: ${JWT_SECRET:}
+    jwt-ttl: 8h
+    cors-allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+    admin-email: ${ADMIN_EMAIL:}
+    admin-password: ${ADMIN_PASSWORD:}
+  storage:
+    dir: ${STORAGE_DIR:./data/uploads}
+    max-file-bytes: 20971520
+  ingestion:
+    chunk-size: 900
+    chunk-overlap: 150
+    embed-batch-size: 16
+    max-chunks-per-document: 2000
+    max-pdf-pages: 500
+    workers: 2
+    queue-capacity: 100
+  rag:
+    top-k: 6
+    candidate-pool: 24
+    min-relevance: ${RAG_MIN_RELEVANCE:0.38}   # offline/hash embeddings score lower: use ~0.22 with AI_PROVIDER=offline
+    max-question-chars: 2000
+    max-context-chars: 12000
+    history-turns: 6
+    rewrite-with-llm: ${REWRITE_WITH_LLM:false}   # true = one extra model call per follow-up question; false saves free-tier quota
+  rate-limit:
+    login-per-minute: 10
+    chat-per-minute: 20
+    upload-per-minute: 10
+    support-per-hour: 5
+  support:
+    email: ${SUPPORT_EMAIL:rahul1404gupta@gmail.com}
+    from: ${MAIL_FROM:}
+    mail-enabled: ${MAIL_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    com.knowsphere: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%X{requestId:-system}] %logger{36} - %msg%n"
