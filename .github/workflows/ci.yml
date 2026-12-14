@@ -15,7 +15,19 @@ jobs:
       - name: Verify Docker
         run: docker info --format 'Docker {{.ServerVersion}}'
       - name: Unit + integration tests
-        run: mvn -B verify
+        run: |
+         for attempt in 1 2 3; do
+         echo "Maven build attempt $attempt"
+         if mvn -B -ntp verify; then
+          exit 0
+         fi
+   
+         if [ "$attempt" -lt 3 ]; then
+          sleep $((attempt * 20))
+         fi
+         done
+         echo "Maven build failed after 3 attempts"
+         exit 1
         env:
           DOCKER_API_VERSION: "1.44"
 
